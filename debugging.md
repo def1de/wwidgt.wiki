@@ -11,14 +11,8 @@ Debugging wwidgt applications involves checking logs, validating configuration f
 Use the `wwidget log` command to monitor your application's runtime behavior:
 
 ```bash
-# View current logs
+# View current logs in real-time
 wwidget log
-
-# Follow logs in real-time (similar to tail -f)
-wwidget log -f
-
-# View logs with timestamps
-wwidget log --timestamps
 ```
 
 ### Common Log Messages
@@ -34,16 +28,6 @@ wwidget log --timestamps
 -   Script execution failures
 -   Variable access errors
 -   Command execution timeouts
-
-**Example Log Output:**
-
-```
-[INFO] Loading layout from ~/.config/wwidgt/layout.xml
-[INFO] Applying styles from ~/.config/wwidgt/style.css
-[WARNING] Script not executable: /path/to/script.sh
-[ERROR] Variable 'username' not found in layout
-[INFO] Button action executed: test_button.sh
-```
 
 ## Common Issues & Solutions
 
