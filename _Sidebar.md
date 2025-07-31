@@ -21,7 +21,6 @@
 -   [[image|image]]
 -   [[button|button]]
 -   [[clock|clock]]
--   [[tray|tray]]
 
 ## Progress Bars
 
