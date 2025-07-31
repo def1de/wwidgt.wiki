@@ -62,13 +62,13 @@ Variables can be controlled at runtime from command line or scripts:
 
 ```bash
 # Get variable value
-wwidget variable username get
+wwidgt variable username get
 
 # Set variable value
-wwidget variable username set "Alice"
+wwidgt variable username set "Alice"
 
 # Use in scripts
-NEW_USER=$(wwidget variable username get)
+NEW_USER=$(wwidgt variable username get)
 echo "Current user: $NEW_USER"
 ```
 
@@ -174,15 +174,15 @@ chmod +x /path/to/your/script.sh
 
 ### Using Variables in Scripts
 
-Scripts can interact with wwidgt variables using the `wwidget` command-line interface:
+Scripts can interact with wwidgt variables using the `wwidgt` command-line interface:
 
 #### Reading Variables
 
 ```bash
 #!/bin/bash
 # Get variable value in a script
-USERNAME=$(wwidget variable username get)
-COUNTER=$(wwidget variable counter get)
+USERNAME=$(wwidgt variable username get)
+COUNTER=$(wwidgt variable counter get)
 
 echo "Hello, $USERNAME! Count is: $COUNTER"
 ```
@@ -192,14 +192,14 @@ echo "Hello, $USERNAME! Count is: $COUNTER"
 ```bash
 #!/bin/bash
 # Update variables from a script
-NEW_COUNT=$(($(wwidget variable counter get) + 1))
-wwidget variable counter set "$NEW_COUNT"
+NEW_COUNT=$(($(wwidgt variable counter get) + 1))
+wwidgt variable counter set "$NEW_COUNT"
 
 # Set status based on condition
 if ping -c 1 google.com > /dev/null 2>&1; then
-    wwidget variable status set "online"
+    wwidgt variable status set "online"
 else
-    wwidget variable status set "offline"
+    wwidgt variable status set "offline"
 fi
 ```
 
@@ -208,9 +208,9 @@ fi
 ```bash
 #!/bin/bash
 # interactive_counter.sh - Button action that increments a counter
-CURRENT=$(wwidget variable counter get)
+CURRENT=$(wwidgt variable counter get)
 NEW_VALUE=$((CURRENT + 1))
-wwidget variable counter set "$NEW_VALUE"
+wwidgt variable counter set "$NEW_VALUE"
 
 # Also show notification
 notify-send "Counter Updated" "New value: $NEW_VALUE"
@@ -343,24 +343,24 @@ $ sensors | grep 'Core 0' | awk '{print $3}'
 ```bash
 # increment.sh
 #!/bin/bash
-CURRENT=$(wwidget variable counter get)
+CURRENT=$(wwidgt variable counter get)
 NEW_VALUE=$((CURRENT + 1))
-wwidget variable counter set "$NEW_VALUE"
+wwidgt variable counter set "$NEW_VALUE"
 
 # toggle_theme.sh
 #!/bin/bash
-CURRENT=$(wwidget variable theme get)
+CURRENT=$(wwidgt variable theme get)
 if [ "$CURRENT" = "dark" ]; then
-    wwidget variable theme set "light"
+    wwidgt variable theme set "light"
 else
-    wwidget variable theme set "dark"
+    wwidgt variable theme set "dark"
 fi
 
 # change_user.sh
 #!/bin/bash
 USERS=("Alice" "Bob" "Charlie" "Diana")
 RANDOM_USER=${USERS[$RANDOM % ${#USERS[@]}]}
-wwidget variable username set "$RANDOM_USER"
+wwidgt variable username set "$RANDOM_USER"
 ```
 
 ## Troubleshooting
