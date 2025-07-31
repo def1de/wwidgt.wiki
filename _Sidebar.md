@@ -5,7 +5,7 @@
 
 ## Layout System
 
--   [[Layout Overview|Layout]]
+-   [[Layout Overview|layout]]
 -   [[app|app]]
 -   [[window|window]]
 -   [[variables|variables]]
